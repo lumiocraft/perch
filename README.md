@@ -5,6 +5,13 @@
 <h1 align="center">Lumio Perch</h1>
 
 <p align="center">
+[![CI](https://github.com/lumiocraft/lumio-perch/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-perch/actions/workflows/ci.yml)
+  [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-perch)](https://github.com/lumiocraft/lumio-perch/releases/latest)
+  [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-perch)](LICENSE)
+  ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+</p>
+
+<p align="center">
   A little bird that lives on the title bar of the window you are using.<br>
   Switch windows and it flies across to the new one. Click it and it chirps.<br>
   One small exe. No Java, no installer, no account, no network.
@@ -47,13 +54,15 @@ Right-click the tray icon to switch bird, change the size (Tiny / Small / Medium
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `LumioPerch-1.0.0-windows-x64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-perch-1.2.0-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `lumio-perch.exe`.
 3. The bird appears on the title bar of the window in front, and a little icon appears in the tray.
 
 No installer, no admin rights, no background service, no account. Delete the folder to remove it (use **Quit** in the tray menu first, and turn off **Start with Windows** if you enabled it).
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
+
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-perch-1.2.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
