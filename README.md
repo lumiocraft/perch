@@ -28,7 +28,7 @@
 - **Small idle habits.** It blinks, preens, bobs a little while standing, and naps with its eyes closed if you leave it alone for a while.
 - **Stays out of the way.** It floats above your windows, never takes focus, and clicks pass straight through the empty space around it.
 
-<p align="center"><img src="assets/birds.png" alt="Robin, Blue, Sunny and Mint: four original birds drawn in code" width="760"></p>
+<p align="center"><img src="assets/birds.png" alt="Robin, Blue, Sunny, Mint, Plum and Snow: six original birds drawn in code" width="760"></p>
 
 ## The birds
 
@@ -38,6 +38,8 @@
 | **Blue** | a bluebird, obviously |
 | **Sunny** | a yellow finch with a tiny crest |
 | **Mint** | a mint-green parakeet |
+| **Plum** | a dusky purple martin with a pale belly |
+| **Snow** | a fluffy white dove with a crest |
 
 Right-click the tray icon to switch bird, change the size (Tiny / Small / Medium / Large), move it along the title bar, pause it, or start it with Windows.
 

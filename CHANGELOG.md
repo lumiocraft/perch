@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 - 2026-11-30
+
+- Two new birds: Plum (purple martin) and Snow (white dove). Six birds now.
+
 ## 1.0.0 - 2026-11-30
 
 First release.
