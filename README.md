@@ -75,14 +75,14 @@ No installer, no admin rights, no background service, no account. Delete the fol
 
 The famous ones are Shimeji and its forks: a Java applet from 2009 that wants a JRE, drags whole sprite folders around, and gets slow when you pile up several characters. The newer ones (Shijima-Qt, VPet, the Steam ones) look nicer but are big frameworks, and people still report them eating frames while a game is running. Perch is the small version of the idea: one native exe, under 3 MB, no runtime, and it only reacts to the one thing it needs, which window is in front. It never covers your work because it stands on the title bar, not on the page.
 
-If you want a pet that follows your cursor instead, try [Lumio PawPal](https://github.com/botyoiu852/lumio-pawpal). For something squishier, there is [Lumio Squish](https://github.com/botyoiu852/lumio-squish).
+If you want a pet that follows your cursor instead, try [Lumio PawPal](https://github.com/lumiocraft/lumio-pawpal). For something squishier, there is [Lumio Squish](https://github.com/lumiocraft/lumio-squish).
 
 ## Build it yourself
 
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-perch.git
+git clone https://github.com/lumiocraft/lumio-perch.git
 cd lumio-perch
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-perch.exe ./cmd/lumio-perch

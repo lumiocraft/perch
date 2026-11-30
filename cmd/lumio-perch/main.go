@@ -10,7 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/botyoiu852/lumio-perch/internal/bird"
+	"github.com/lumiocraft/lumio-perch/internal/bird"
 )
 
 var version = "dev"
