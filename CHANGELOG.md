@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 - 2026-11-30
+
+- Two darker birds: Raven (black with a violet sheen) and Ember (charcoal firebird). Eight birds now.
+
 ## 1.1.0 - 2026-11-30
 
 - Two new birds: Plum (purple martin) and Snow (white dove). Six birds now.

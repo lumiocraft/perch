@@ -41,6 +41,14 @@ var Skins = []Skin{
 		Key: "snow", Name: "Snow", Blurb: "a fluffy white dove with a crest",
 		Body: RGB(0xF4F4F8), Wing: RGB(0xD3D6E2), Belly: RGB(0xFFFFFF), Beak: RGB(0xF2A06B), Eye: RGB(0x2A2A33), Crest: true,
 	},
+	{
+		Key: "raven", Name: "Raven", Blurb: "a black raven with a violet sheen, no nonsense",
+		Body: RGB(0x1B1626), Wing: RGB(0x2E2447), Belly: RGB(0x3A2F55), Beak: RGB(0xA855F7), Eye: RGB(0xF5E9FF), Crest: true,
+	},
+	{
+		Key: "ember", Name: "Ember", Blurb: "a charcoal firebird with an orange glow",
+		Body: RGB(0x2A1A18), Wing: RGB(0x4A2418), Belly: RGB(0xFF6A2B), Beak: RGB(0xFFC247), Eye: RGB(0xFFE9D0),
+	},
 }
 
 // SkinByKey returns the skin with that key, or the first one.
