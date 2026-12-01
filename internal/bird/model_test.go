@@ -76,3 +76,37 @@ func TestLooksTowardCursor(t *testing.T) {
 		t.Fatalf("look did not follow the cursor: right=%v left=%v", right.LookX, left.LookX)
 	}
 }
+
+func TestNoBannedHues(t *testing.T) {
+	for i, sk := range Skins {
+		c := NewCanvas(120, 100, 1)
+		Draw(c, sk, Pose{Notes: []Note{{X: 60, Y: 20, Life: 1}}}, 60, 84, 76)
+		img := c.Downsample()
+		for j := 0; j+3 < len(img.Pix); j += 4 {
+			if img.Pix[j+3] == 0 {
+				continue
+			}
+			r, g, b := float64(img.Pix[j]), float64(img.Pix[j+1]), float64(img.Pix[j+2])
+			mx, mn := math.Max(r, math.Max(g, b)), math.Min(r, math.Min(g, b))
+			if mx == mn || (mx-mn)/mx < 0.12 || mx/255 < 0.08 {
+				continue
+			}
+			var h float64
+			switch mx {
+			case r:
+				h = math.Mod((g-b)/(mx-mn), 6)
+			case g:
+				h = (b-r)/(mx-mn) + 2
+			default:
+				h = (r-g)/(mx-mn) + 4
+			}
+			h *= 60
+			if h < 0 {
+				h += 360
+			}
+			if h >= 190 && h <= 330 {
+				t.Fatalf("skin %d (%s) has hue %.0f", i, sk.Key, h)
+			}
+		}
+	}
+}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.1 - 2026-12-01
+
+Restyle. Perching, flying and chirping are unchanged.
+
+- Birds renamed and recolored, warm or green only: Blue is now Sparrow (brown), Mint is now Olive (green), Plum is now Rose (pink). Raven loses its violet sheen and purple beak. Snow is cream instead of blue-white. A saved old bird name falls back to Robin.
+- Music notes are amber instead of indigo.
+- Removed the translucent wing shadow and cheek. They are solid colors now.
+- README images redrawn on a warm cream stage with an exact-color GIF palette (no dithering). The old real-window screenshot is removed because it showed the old look.
+
 ## 1.2.0 - 2026-11-30
 
 - Two darker birds: Raven (black with a violet sheen) and Ember (charcoal firebird). Eight birds now.

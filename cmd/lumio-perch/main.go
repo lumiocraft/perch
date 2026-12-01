@@ -24,7 +24,7 @@ func main() {
 	var (
 		showVersion = flag.Bool("version", false, "print the version and exit")
 		scale       = flag.Float64("scale", 0, "size override (0.7 small, 1 medium, 1.5 large)")
-		skinKey     = flag.String("skin", "", "bird to start with (robin, blue, sunny, mint, plum, snow, raven, ember)")
+		skinKey     = flag.String("skin", "", "bird to start with (robin, sparrow, sunny, olive, rose, snow, raven, ember)")
 		selftest    = flag.Bool("selftest", false, "run a short self-test of the renderer and model, then exit")
 		makeGIF     = flag.Bool("gif", false, "render the demo GIF and bird sheet into assets/ and exit")
 	)

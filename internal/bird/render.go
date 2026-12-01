@@ -22,31 +22,31 @@ var Skins = []Skin{
 		Body: RGB(0x9C7B63), Wing: RGB(0x7A5C48), Belly: RGB(0xE8703A), Beak: RGB(0xF2B33D), Eye: RGB(0x2A211C),
 	},
 	{
-		Key: "blue", Name: "Blue", Blurb: "a bluebird, obviously",
-		Body: RGB(0x6FA8E8), Wing: RGB(0x4C82C4), Belly: RGB(0xF4F8FF), Beak: RGB(0xF2C14E), Eye: RGB(0x1D2A3A),
+		Key: "sparrow", Name: "Sparrow", Blurb: "a plain brown sparrow with a cream belly",
+		Body: RGB(0xCBB08A), Wing: RGB(0x9A7B55), Belly: RGB(0xF1E4CE), Beak: RGB(0xE6A532), Eye: RGB(0x2A211C),
 	},
 	{
 		Key: "sunny", Name: "Sunny", Blurb: "a yellow finch with a tiny crest",
 		Body: RGB(0xF7D45E), Wing: RGB(0xE0AE33), Belly: RGB(0xFFF3C4), Beak: RGB(0xE8894A), Eye: RGB(0x3A2C13), Crest: true,
 	},
 	{
-		Key: "mint", Name: "Mint", Blurb: "a mint-green parakeet",
-		Body: RGB(0x8FD9B6), Wing: RGB(0x5FB48F), Belly: RGB(0xE8FFF4), Beak: RGB(0xF0A24B), Eye: RGB(0x1D332B), Crest: true,
+		Key: "olive", Name: "Olive", Blurb: "an olive-green parakeet",
+		Body: RGB(0x9CC25A), Wing: RGB(0x6E9A3A), Belly: RGB(0xEEF3D2), Beak: RGB(0xE8894A), Eye: RGB(0x2A211C), Crest: true,
 	},
 	{
-		Key: "plum", Name: "Plum", Blurb: "a dusky purple martin with a pale belly",
-		Body: RGB(0x8E7CC3), Wing: RGB(0x6A58A0), Belly: RGB(0xF1EBFF), Beak: RGB(0xF2B33D), Eye: RGB(0x241B38),
+		Key: "rose", Name: "Rose", Blurb: "a rosy finch with a pale belly",
+		Body: RGB(0xE5788F), Wing: RGB(0xB8506A), Belly: RGB(0xFBE4E9), Beak: RGB(0xF2B33D), Eye: RGB(0x2A211C),
 	},
 	{
-		Key: "snow", Name: "Snow", Blurb: "a fluffy white dove with a crest",
-		Body: RGB(0xF4F4F8), Wing: RGB(0xD3D6E2), Belly: RGB(0xFFFFFF), Beak: RGB(0xF2A06B), Eye: RGB(0x2A2A33), Crest: true,
+		Key: "snow", Name: "Snow", Blurb: "a fluffy cream dove with a crest",
+		Body: RGB(0xFFFFFF), Wing: RGB(0xD2C8B4), Belly: RGB(0xF4EDE0), Beak: RGB(0xF2A06B), Eye: RGB(0x2A211C), Crest: true,
 	},
 	{
-		Key: "raven", Name: "Raven", Blurb: "a black raven with a violet sheen, no nonsense",
-		Body: RGB(0x1B1626), Wing: RGB(0x2E2447), Belly: RGB(0x3A2F55), Beak: RGB(0xA855F7), Eye: RGB(0xF5E9FF), Crest: true,
+		Key: "raven", Name: "Raven", Blurb: "a black raven, no nonsense",
+		Body: RGB(0x1F1B19), Wing: RGB(0x2E2926), Belly: RGB(0x3A332F), Beak: RGB(0xC9B99A), Eye: RGB(0xF4EFE6), Crest: true,
 	},
 	{
-		Key: "ember", Name: "Ember", Blurb: "a charcoal firebird with an orange glow",
+		Key: "ember", Name: "Ember", Blurb: "a charcoal firebird with an orange belly",
 		Body: RGB(0x2A1A18), Wing: RGB(0x4A2418), Belly: RGB(0xFF6A2B), Beak: RGB(0xFFC247), Eye: RGB(0xFFE9D0),
 	},
 }
@@ -119,7 +119,7 @@ func Draw(c *Canvas, s Skin, p Pose, cx, cy, size float64) {
 	wx := cx - 4*u
 	wy := bodyCY - 2*u
 	c.Ellipse(wx, wy, bodyR*0.62, bodyR*0.42, wingAngle, s.Wing)
-	c.Ellipse(wx-2*u, wy+2*u, bodyR*0.42, bodyR*0.24, wingAngle, s.Body.WithA(0.35))
+	c.Ellipse(wx-2*u, wy+2*u, bodyR*0.42, bodyR*0.24, wingAngle, Mix(s.Body, s.Wing, 0.5))
 
 	// Head.
 	c.Circle(headCX, headCY, headR, s.Body)
@@ -155,11 +155,11 @@ func Draw(c *Canvas, s Skin, p Pose, cx, cy, size float64) {
 		c.Curve([]Point{{eyeX - 3.4*u, eyeY}, {eyeX, eyeY + 2*u}, {eyeX + 3.4*u, eyeY}}, 1.3*u, s.Eye)
 	} else {
 		c.Circle(eyeX, eyeY, 4.1*u, s.Eye)
-		c.Circle(eyeX+p.LookX*1.4*u+1.2*u, eyeY+p.LookY*1.4*u-1.2*u, 1.5*u, Color{A: 1}.WithA(0.9).blend(0xFFFFFF))
+		c.Circle(eyeX+p.LookX*1.4*u+1.2*u, eyeY+p.LookY*1.4*u-1.2*u, 1.5*u, RGB(0xFFFFFF))
 	}
 
 	// Cheek.
-	c.Ellipse(headCX+headR*0.1, headCY+headR*0.35, 4*u, 2.6*u, 0, s.Belly.WithA(0.5))
+	c.Ellipse(headCX+headR*0.1, headCY+headR*0.35, 4*u, 2.6*u, 0, Mix(s.Belly, s.Body, 0.5))
 
 	for _, n := range p.Notes {
 		drawNote(c, n, 10*u)
@@ -167,8 +167,7 @@ func Draw(c *Canvas, s Skin, p Pose, cx, cy, size float64) {
 }
 
 func drawNote(c *Canvas, n Note, size float64) {
-	a := math.Min(1, n.Life*1.8)
-	col := RGB(0x7C6BF0).WithA(a)
+	col := RGB(0xE6A532)
 	s := size * (0.7 + 0.3*n.Life)
 	x, y := n.X, n.Y
 	// A note head, a stem and (for kind 1) a little flag.
@@ -177,10 +176,4 @@ func drawNote(c *Canvas, n Note, size float64) {
 	if n.Kind == 1 {
 		c.Stroke(x+s*0.3, y-s*1.1, x+s*0.85, y-s*0.75, s*0.14, col)
 	}
-}
-
-// blend tints a color toward a hex value, keeping its alpha.
-func (c Color) blend(hex uint32) Color {
-	o := RGB(hex)
-	return Color{R: o.R, G: o.G, B: o.B, A: c.A}
 }

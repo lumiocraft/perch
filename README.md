@@ -28,11 +28,13 @@
 ---
 
 
-## Real screenshot
+## About the images
 
-The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
+`assets/demo.gif` and `assets/birds.png` are drawn by the app's own renderer (`go run ./cmd/lumio-perch --gif`) with a fake title bar and a scripted cursor. They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.2.1.
 
-<p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-perch from the Windows CI runner"></p>
+## Design
+
+Warm cream stage in the images, solid shapes, hard edges. Bird colors are warm or green only, no blue or purple. No gradients, glow, blur or translucent shadows.
 
 ## What it does
 
@@ -42,26 +44,26 @@ The running window itself, not a mock-up: this is the pixel buffer the app hands
 - **Small idle habits.** It blinks, preens, bobs a little while standing, and naps with its eyes closed if you leave it alone for a while.
 - **Stays out of the way.** It floats above your windows, never takes focus, and clicks pass straight through the empty space around it.
 
-<p align="center"><img src="assets/birds.png" alt="Robin, Blue, Sunny, Mint, Plum, Snow, Raven and Ember: eight original birds drawn in code" width="760"></p>
+<p align="center"><img src="assets/birds.png" alt="Robin, Sparrow, Sunny, Olive, Rose, Snow, Raven and Ember: eight original birds drawn in code" width="760"></p>
 
 ## The birds
 
 | Bird | What it is |
 |---|---|
 | **Robin** | a round little robin with a red chest (default) |
-| **Blue** | a bluebird, obviously |
+| **Sparrow** | a plain brown sparrow with a cream belly |
 | **Sunny** | a yellow finch with a tiny crest |
-| **Mint** | a mint-green parakeet |
-| **Plum** | a dusky purple martin with a pale belly |
-| **Snow** | a fluffy white dove with a crest |
-| **Raven** | a black raven with a violet sheen, no nonsense |
-| **Ember** | a charcoal firebird with an orange glow |
+| **Olive** | an olive-green parakeet |
+| **Rose** | a rosy finch with a pale belly |
+| **Snow** | a fluffy cream dove with a crest |
+| **Raven** | a black raven, no nonsense |
+| **Ember** | a charcoal firebird with an orange belly |
 
 Right-click the tray icon to switch bird, change the size (Tiny / Small / Medium / Large), move it along the title bar, pause it, or start it with Windows.
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-perch-1.2.0-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-perch-1.2.1-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `lumio-perch.exe`.
 3. The bird appears on the title bar of the window in front, and a little icon appears in the tray.
 
@@ -69,7 +71,7 @@ No installer, no admin rights, no background service, no account. Delete the fol
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-perch-1.2.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-perch-1.2.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 

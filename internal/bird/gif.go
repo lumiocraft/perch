@@ -3,11 +3,11 @@ package bird
 import (
 	"image"
 	"image/color"
-	"image/color/palette"
 	"image/draw"
 	"image/gif"
 	"image/png"
 	"os"
+	"sort"
 )
 
 // Bar is a fake window title bar for the demo frames.
@@ -18,12 +18,12 @@ type Bar struct {
 // Frame renders one demo frame with fake window title bars.
 func Frame(m *Model, w, h int, bars []Bar, cursor *Point) *image.NRGBA {
 	c := NewCanvas(w, h, 3)
-	c.Fill(0, 0, float64(w), float64(h), RGB(0xF8F5FF), func(x, y float64) bool { return true })
+	c.Fill(0, 0, float64(w), float64(h), RGB(0xF4EFE6), func(x, y float64) bool { return true })
 	for _, b := range bars {
-		c.RoundRect(b.X, b.Y, b.X+b.W, b.Y+b.H, 8, RGB(0xE3DCF5))
-		c.RoundRect(b.X, b.Y, b.X+b.W, b.Y+b.H*0.55, 8, RGB(0xEDE7FA))
+		c.RoundRect(b.X, b.Y, b.X+b.W, b.Y+b.H, 8, RGB(0xE3DCCB))
+		c.RoundRect(b.X, b.Y, b.X+b.W, b.Y+b.H*0.55, 8, RGB(0xEDE7D8))
 		for i := 0; i < 3; i++ {
-			c.Circle(b.X+14+float64(i)*11, b.Y+b.H*0.5, 3.2, RGB(0xC9BEE8))
+			c.Circle(b.X+14+float64(i)*11, b.Y+b.H*0.5, 3.2, RGB(0xC9BFA8))
 		}
 	}
 	Draw(c, Skins[m.Skin], m.Pose(Point{}, 0), m.Pos.X, m.Pos.Y, 100)
@@ -47,7 +47,7 @@ func WriteDemoGIF(path string, skinIndex int) error {
 	barA := Bar{X: 16, Y: 168, W: 288, H: 40}
 	barB := Bar{X: 16, Y: 96, W: 288, H: 40}
 
-	var frames []*image.Paletted
+	var raw []*image.NRGBA
 	total := 7.0
 	dt := 1.0 / fps
 	chirped := false
@@ -75,11 +75,16 @@ func WriteDemoGIF(path string, skinIndex int) error {
 		}
 		m.Update(dt, in)
 		img := Frame(m, w, h, bars, cursor)
-		pal := image.NewPaletted(img.Bounds(), palette.Plan9)
-		draw.FloydSteinberg.Draw(pal, pal.Bounds(), img, image.Point{})
-		frames = append(frames, pal)
+		raw = append(raw, img)
 	}
 
+	pal := buildPalette(raw)
+	var frames []*image.Paletted
+	for _, r := range raw {
+		p := image.NewPaletted(r.Bounds(), pal)
+		draw.Draw(p, p.Bounds(), r, image.Point{}, draw.Src)
+		frames = append(frames, p)
+	}
 	fh, err := os.Create(path)
 	if err != nil {
 		return err
@@ -93,7 +98,7 @@ func WriteDemoGIF(path string, skinIndex int) error {
 		Image:     frames,
 		Delay:     delays,
 		LoopCount: 0,
-		Config:    image.Config{ColorModel: color.Palette(palette.Plan9), Width: w, Height: h},
+		Config:    image.Config{ColorModel: pal, Width: w, Height: h},
 	})
 }
 
@@ -103,8 +108,8 @@ func WriteSheet(path string) error {
 	w := cell * len(Skins)
 	h := 170
 	c := NewCanvas(w, h, 3)
-	c.Fill(0, 0, float64(w), float64(h), RGB(0xFBF8FF), func(x, y float64) bool { return true })
-	c.Ellipse(float64(w)/2, float64(h)*0.9, float64(w)*0.42, 7, 0, RGB(0xCFC4EA).WithA(0.35))
+	c.Fill(0, 0, float64(w), float64(h), RGB(0xF4EFE6), func(x, y float64) bool { return true })
+	c.Ellipse(float64(w)/2, float64(h)*0.9, float64(w)*0.42, 7, 0, RGB(0xE3DCCB))
 	for i, s := range Skins {
 		sub := NewCanvas(cell, h, 3)
 		p := Pose{T: float64(i) * 1.4}
@@ -149,7 +154,7 @@ func blit(c *Canvas, img *image.NRGBA, ox, oy int) {
 }
 
 func drawCursor(c *Canvas, x, y, s float64) {
-	outline := RGB(0x1E1B2E).WithA(0.9)
+	outline := RGB(0x2A211C)
 	white := RGB(0xFFFFFF)
 	pts := []Point{
 		{x, y}, {x, y + s*1.05}, {x + s*0.28, y + s*0.80}, {x + s*0.46, y + s*1.18},
@@ -161,4 +166,33 @@ func drawCursor(c *Canvas, x, y, s float64) {
 		inner[i] = Point{x + (p.X-x)*0.74 + s*0.13, y + (p.Y-y)*0.74 + s*0.10}
 	}
 	c.Poly(inner, white)
+}
+
+// buildPalette picks the 255 most used colors across all frames, so the GIF
+// uses only colors the drawing really has and needs no dithering.
+func buildPalette(imgs []*image.NRGBA) color.Palette {
+	count := map[uint32]int{}
+	for _, im := range imgs {
+		for i := 0; i+3 < len(im.Pix); i += 4 {
+			count[uint32(im.Pix[i])<<16|uint32(im.Pix[i+1])<<8|uint32(im.Pix[i+2])]++
+		}
+	}
+	keys := make([]uint32, 0, len(count))
+	for k := range count {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		if count[keys[i]] != count[keys[j]] {
+			return count[keys[i]] > count[keys[j]]
+		}
+		return keys[i] < keys[j]
+	})
+	if len(keys) > 255 {
+		keys = keys[:255]
+	}
+	pal := make(color.Palette, 0, len(keys))
+	for _, k := range keys {
+		pal = append(pal, color.RGBA{uint8(k >> 16), uint8(k >> 8), uint8(k), 255})
+	}
+	return pal
 }
