@@ -51,10 +51,11 @@ type Model struct {
 
 // NewModel starts the bird in the top right corner of a 1920x1080 screen.
 func NewModel(seed int64) *Model {
+	rnd := rand.New(rand.NewSource(seed))
 	m := &Model{
-		rnd:    rand.New(rand.NewSource(seed)),
+		rnd:    rnd,
 		Pos:    Point{X: 1820, Y: 40},
-		blinkT: 1.5 + rand.Float64()*3,
+		blinkT: 1.5 + rnd.Float64()*3,
 		flyDur: 0.55,
 	}
 	return m
