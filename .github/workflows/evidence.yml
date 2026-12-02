@@ -26,10 +26,12 @@ jobs:
           Add-Type @"
           using System; using System.Runtime.InteropServices;
           public class W {
+            [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
             [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
             [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, UIntPtr e);
             [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
             [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool r);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
           }
           "@
           function Shot($path) {
@@ -39,25 +41,34 @@ jobs:
             $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
             $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
           }
+          function Place($proc, $x, $y, $w, $h) {
+            $proc.Refresh()
+            [W]::MoveWindow($proc.MainWindowHandle, $x, $y, $w, $h, $true) | Out-Null
+            [W]::SetForegroundWindow($proc.MainWindowHandle) | Out-Null
+          }
           New-Item -ItemType Directory -Force evidence | Out-Null
+          # Hide the runner's console windows so only the demo is on screen.
+          (New-Object -ComObject Shell.Application).MinimizeAll()
+          Start-Sleep 2
           Start-Process ./perch.exe
           $n1 = Start-Process notepad -PassThru
           Start-Sleep 4
-          [W]::MoveWindow($n1.MainWindowHandle, 100, 150, 700, 450, $true) | Out-Null
-          [W]::SetForegroundWindow($n1.MainWindowHandle) | Out-Null
+          Place $n1 80 160 700 420
           Start-Sleep 4
           Shot "$PWD/evidence/step1-bird-on-title-bar.png"
-          $n2 = Start-Process mspaint -PassThru
-          Start-Sleep 6
-          [W]::MoveWindow($n2.MainWindowHandle, 500, 300, 800, 500, $true) | Out-Null
-          [W]::SetForegroundWindow($n2.MainWindowHandle) | Out-Null
+          # Second window with a different title. The bird should fly to it.
+          $n2 = Start-Process notepad -ArgumentList 'README.md' -PassThru
+          Start-Sleep 4
+          Place $n2 260 330 700 380
           Start-Sleep 5
           Shot "$PWD/evidence/step2-bird-on-next-window.png"
-          # click where the bird sits: right part of the title bar of the front window
-          [W]::SetCursorPos(500 + 800 - 90, 300 + 12)
+          # Click the bird: it sits above the title bar, 90 px in from the right edge.
+          $r = New-Object W+RECT
+          [W]::GetWindowRect($n2.MainWindowHandle, [ref]$r) | Out-Null
+          [W]::SetCursorPos($r.R - 90, $r.T - 25) | Out-Null
           Start-Sleep 1
           [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
-          Start-Sleep -Milliseconds 700
+          Start-Sleep -Milliseconds 600
           Shot "$PWD/evidence/step3-after-click.png"
       - uses: actions/upload-artifact@v4
         with:
