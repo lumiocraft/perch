@@ -74,7 +74,7 @@ Right-click the tray icon to switch bird, change the size (Tiny / Small / Medium
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `perch-VERSION-windows-amd64.zip` (VERSION is the release number) (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download the `windows-amd64` zip (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `perch.exe`.
 3. The bird appears on the title bar of the window in front, and a little icon appears in the tray.
 
@@ -82,7 +82,7 @@ No installer, no admin rights, no background service, no account. Delete the fol
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash perch-VERSION-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash` on the downloaded zip in PowerShell and compare it with the matching line.
 
 ## Use
 
