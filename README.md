@@ -142,3 +142,7 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/per
 ## License
 
 MIT, see [LICENSE](LICENSE). The birds are original art drawn in code by this project.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
