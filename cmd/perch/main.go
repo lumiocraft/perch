@@ -13,7 +13,10 @@ import (
 	"github.com/lumiocraft/perch/internal/bird"
 )
 
-var version = "dev"
+// version is stamped by build.ps1 / the release workflow; the default
+// matches the latest released changelog entry so plain `go build` (as
+// the README shows) still reports a real version.
+var version = "1.2.1"
 
 type options struct {
 	Scale float64
@@ -50,6 +53,11 @@ func main() {
 		fmt.Println("selftest ok: renderer, model and overlay frames")
 		return
 	}
+	if *scale != 0 && (*scale < 0.7 || *scale > 1.5) {
+		fmt.Fprintln(os.Stderr, "perch: -scale must be between 0.7 and 1.5 (0 uses your saved size)")
+		os.Exit(2)
+	}
+
 	if err := runOverlay(version, options{Scale: *scale, Skin: *skinKey}); err != nil {
 		fmt.Fprintln(os.Stderr, "perch:", err)
 		os.Exit(1)
