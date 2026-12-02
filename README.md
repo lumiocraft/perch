@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio Perch: a robin sits on a window title bar, flies to the next window when you switch, and chirps when clicked" width="360">
+  <img src="assets/demo.gif" alt="Perch: a robin sits on a window title bar, flies to the next window when you switch, and chirps when clicked" width="360">
 </p>
 
-<h1 align="center">Lumio Perch</h1>
+<h1 align="center">Perch</h1>
 
 <p align="center">
   <a href="https://github.com/lumiocraft/perch/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/perch/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -27,6 +27,17 @@
 
 ---
 
+
+## Step by step
+
+1. **Run it.** The bird sits on the title bar of the window in front.
+   ![Step 1: bird on a title bar](assets/step1.png)
+2. **Switch windows.** It flies to the title bar of the new window.
+   ![Step 2: flying to the next window](assets/step2.png)
+3. **Click the bird.** It hops, chirps and throws music notes.
+   ![Step 3: chirping after a click](assets/step3.png)
+
+These three are frames of `assets/demo.gif`, drawn by the app's own renderer with a fake title bar and a scripted cursor. They are not captures of a real Windows desktop.
 
 ## About the images
 
