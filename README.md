@@ -32,16 +32,16 @@
 
 1. **Run it.** The bird sits on the title bar of the window in front.
    ![Step 1: bird on a title bar](assets/step1.png)
-2. **Switch windows.** It flies to the title bar of the new window.
+2. **Switch windows.** Open or click another window and the bird flies to its title bar.
    ![Step 2: flying to the next window](assets/step2.png)
 3. **Click the bird.** It hops, chirps and throws music notes.
    ![Step 3: chirping after a click](assets/step3.png)
 
-These three are frames of `assets/demo.gif`, drawn by the app's own renderer with a fake title bar and a scripted cursor. They are not captures of a real Windows desktop.
+These are real screenshots from a Windows 11 GitHub Actions runner (the `evidence` workflow, which opens two Notepad windows and clicks the bird). The runner's own console and desktop icons show in the background.
 
 ## About the images
 
-`assets/demo.gif` and `assets/birds.png` are drawn by the app's own renderer (`go run ./cmd/perch --gif`) with a fake title bar and a scripted cursor. They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done yet. The `evidence` workflow below captures them on a real Windows runner.
+`assets/step1.png` to `step3.png` are real Windows screenshots from the `evidence` workflow (`.github/workflows/evidence.yml`, run by hand). `assets/demo.gif` and `assets/birds.png` are drawn by the app's own renderer (`go run ./cmd/perch --gif`) with a fake title bar and a scripted cursor, so they are not screenshots.
 
 ## Design
 
