@@ -5,9 +5,9 @@
 <h1 align="center">Lumio Perch</h1>
 
 <p align="center">
-  <a href="https://github.com/lumiocraft/lumio-perch/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-perch/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/lumiocraft/lumio-perch/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-perch?color=555555" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-perch?color=555555" alt="License: MIT"></a>
+  <a href="https://github.com/lumiocraft/perch/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/perch/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/lumiocraft/perch/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/perch?color=555555" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/perch?color=555555" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555" alt="Platform">
 </p>
 
@@ -93,15 +93,15 @@ Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash 
 
 The famous ones are Shimeji and its forks: a Java applet from 2009 that wants a JRE, drags whole sprite folders around, and gets slow when you pile up several characters. The newer ones (Shijima-Qt, VPet, the Steam ones) look nicer but are big frameworks, and people still report them eating frames while a game is running. Perch is the small version of the idea: one native exe, under 3 MB, no runtime, and it only reacts to the one thing it needs, which window is in front. It never covers your work because it stands on the title bar, not on the page.
 
-If you want a pet that follows your cursor instead, try [Lumio PawPal](https://github.com/lumiocraft/lumio-pawpal). For something squishier, there is [Lumio Squish](https://github.com/lumiocraft/lumio-squish).
+If you want a pet that follows your cursor instead, try [Lumio PawPal](https://github.com/lumiocraft/pawpal). For something squishier, there is [Lumio Squish](https://github.com/lumiocraft/squish).
 
 ## Build it yourself
 
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-perch.git
-cd lumio-perch
+git clone https://github.com/lumiocraft/perch.git
+cd perch
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-perch.exe ./cmd/lumio-perch
 ```

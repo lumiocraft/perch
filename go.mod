@@ -1,4 +1,4 @@
-module github.com/lumiocraft/lumio-perch
+module github.com/lumiocraft/perch
 
 go 1.22
 

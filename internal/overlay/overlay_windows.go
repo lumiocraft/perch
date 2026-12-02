@@ -19,7 +19,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/lumiocraft/lumio-perch/internal/bird"
+	"github.com/lumiocraft/perch/internal/bird"
 )
 
 var (
@@ -124,7 +124,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioPerch"
-	repoURL    = "https://github.com/lumiocraft/lumio-perch"
+	repoURL    = "https://github.com/lumiocraft/perch"
 
 	baseCanvas = 200.0
 	baseSize   = 100.0
