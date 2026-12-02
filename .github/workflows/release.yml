@@ -23,13 +23,13 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           foreach ($arch in 'amd64','arm64') {
             $env:GOOS = 'windows'; $env:GOARCH = $arch
-            go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/lumio-perch.exe" ./cmd/lumio-perch
+            go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/perch.exe" ./cmd/perch
             if ($LASTEXITCODE -ne 0) { throw "build failed" }
-            $dir = "dist/lumio-perch-$v-windows-$arch"
+            $dir = "dist/perch-$v-windows-$arch"
             New-Item -ItemType Directory -Force $dir | Out-Null
-            Move-Item dist/lumio-perch.exe "$dir/lumio-perch.exe"
+            Move-Item dist/perch.exe "$dir/perch.exe"
             Copy-Item README.md, LICENSE $dir
-            Compress-Archive -Path "$dir/*" -DestinationPath "dist/lumio-perch-$v-windows-$arch.zip"
+            Compress-Archive -Path "$dir/*" -DestinationPath "dist/perch-$v-windows-$arch.zip"
           }
           Get-ChildItem dist/*.zip | ForEach-Object {
             $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
@@ -40,4 +40,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ github.ref_name }}" dist/*.zip dist/SHA256SUMS.txt --title "Lumio Perch ${{ github.ref_name }}" --generate-notes
+          gh release create "${{ github.ref_name }}" dist/*.zip dist/SHA256SUMS.txt --title "Perch ${{ github.ref_name }}" --generate-notes

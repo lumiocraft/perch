@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 (unreleased)
+
+Name cleanup. No behaviour change in perching, flying or chirping.
+
+- Dropped the "Lumio" prefix everywhere: exe and ZIP are `perch`, window title, tray tip and menu say Perch, the command is `cmd/perch`, the autostart value is `Perch`, settings live in `%AppData%\Perch`, and the CI snapshot variable is `PERCH_SNAPSHOT`.
+- First run copies settings from the old folder (never overwrites a newer file, never deletes the old one) and moves the old autostart entry. Covered by a test.
+- Removed the shop links footer from the README.
+- Added an `evidence` workflow that captures real Windows screenshots to a `ci-evidence` branch.
+
 ## 1.2.1 - 2026-12-01
 
 Restyle. Perching, flying and chirping are unchanged.

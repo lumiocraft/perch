@@ -41,7 +41,7 @@ These three are frames of `assets/demo.gif`, drawn by the app's own renderer wit
 
 ## About the images
 
-`assets/demo.gif` and `assets/birds.png` are drawn by the app's own renderer (`go run ./cmd/lumio-perch --gif`) with a fake title bar and a scripted cursor. They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done for 1.2.1.
+`assets/demo.gif` and `assets/birds.png` are drawn by the app's own renderer (`go run ./cmd/perch --gif`) with a fake title bar and a scripted cursor. They are not screenshots of the Windows window. The earlier real-window screenshot showed the old look, so it was removed; a new one needs a Windows run, which has not been done yet. The `evidence` workflow below captures them on a real Windows runner.
 
 ## Design
 
@@ -74,15 +74,15 @@ Right-click the tray icon to switch bird, change the size (Tiny / Small / Medium
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-perch-1.2.1-windows-amd64.zip` (`arm64` for Windows on ARM).
-2. Unzip it anywhere and double-click `lumio-perch.exe`.
+1. Open the [latest release](../../releases/latest) and download `perch-VERSION-windows-amd64.zip` (VERSION is the release number) (`arm64` for Windows on ARM).
+2. Unzip it anywhere and double-click `perch.exe`.
 3. The bird appears on the title bar of the window in front, and a little icon appears in the tray.
 
 No installer, no admin rights, no background service, no account. Delete the folder to remove it (use **Quit** in the tray menu first, and turn off **Start with Windows** if you enabled it).
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-perch-1.2.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash perch-VERSION-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
@@ -94,11 +94,15 @@ Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash 
 | Right-click the tray icon | Bird, Size, Move along the title bar, Pause, Start with Windows, Quit |
 | Leave it alone | it blinks, preens, bobs, and eventually naps |
 
+## Upgrading from 1.2.1 or older
+
+The app, the ZIP, the settings folder and the Start with Windows entry lost the "Lumio" prefix. On first run it copies your old settings from `%AppData%\Lumio\Perch` to `%AppData%\Perch` (the old file is left in place, delete it if you like) and moves an old "Start with Windows" entry to the new name. Delete the old `lumio-perch.exe` folder.
+
 ## Privacy
 
 - **No network code at all.** The exe makes no connections and sends nothing anywhere.
 - **No keyboard hook, no screen capture.** It asks Windows for the rectangle of the foreground window and the cursor position, and that is all it reads. It does not read window titles, window contents, or anything you type.
-- **One config file**, `%AppData%\Lumio\Perch\config.json`, holding the bird you picked, its size and where along the title bar it sits.
+- **One config file**, `%AppData%\Perch\config.json`, holding the bird you picked, its size and where along the title bar it sits.
 
 ## Why another desktop pet?
 
@@ -114,10 +118,10 @@ You need [Go](https://go.dev/dl/) 1.22 or newer.
 git clone https://github.com/lumiocraft/perch.git
 cd perch
 go test ./...
-GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-perch.exe ./cmd/lumio-perch
+GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o perch.exe ./cmd/perch
 ```
 
-On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lumio-perch --gif` regenerates the README images on any OS (no window needed).
+On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/perch --gif` regenerates the README images on any OS (no window needed).
 
 ## How it works
 
@@ -138,10 +142,3 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lum
 ## License
 
 MIT, see [LICENSE](LICENSE). The birds are original art drawn in code by this project.
-
-<p align="center">
-  Made by <b>Lumio</b>: small, cute things for your desktop.<br>
-  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
-  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
-  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
-</p>

@@ -21,15 +21,15 @@ jobs:
       - run: go test ./...
       - name: Render the demo images (no window needed)
         if: runner.os == 'Linux'
-        run: go run ./cmd/lumio-perch --gif
+        run: go run ./cmd/perch --gif
       - name: Build and self-test the overlay on real Windows
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          go build -o lumio-perch.exe ./cmd/lumio-perch
-          ./lumio-perch.exe --version
-          $env:LUMIO_SNAPSHOT = "$PWD/real-window.png"
-          $p = Start-Process -FilePath ./lumio-perch.exe -ArgumentList '--selftest' -NoNewWindow -Wait -PassThru
+          go build -o perch.exe ./cmd/perch
+          ./perch.exe --version
+          $env:PERCH_SNAPSHOT = "$PWD/real-window.png"
+          $p = Start-Process -FilePath ./perch.exe -ArgumentList '--selftest' -NoNewWindow -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "selftest failed with exit code $($p.ExitCode)" }
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Windows'

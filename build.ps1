@@ -6,11 +6,11 @@ go test ./...
 New-Item -ItemType Directory -Force dist | Out-Null
 foreach ($arch in 'amd64','arm64') {
   $env:GOOS = 'windows'; $env:GOARCH = $arch
-  go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/lumio-perch.exe" ./cmd/lumio-perch
-  $dir = "dist/lumio-perch-$v-windows-$arch"
+  go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/perch.exe" ./cmd/perch
+  $dir = "dist/perch-$v-windows-$arch"
   New-Item -ItemType Directory -Force $dir | Out-Null
-  Move-Item -Force dist/lumio-perch.exe "$dir/lumio-perch.exe"
+  Move-Item -Force dist/perch.exe "$dir/perch.exe"
   Copy-Item README.md, LICENSE $dir
-  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/lumio-perch-$v-windows-$arch.zip"
+  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/perch-$v-windows-$arch.zip"
 }
-Write-Host "Built dist/lumio-perch-$v-windows-amd64.zip and arm64.zip"
+Write-Host "Built dist/perch-$v-windows-amd64.zip and arm64.zip"

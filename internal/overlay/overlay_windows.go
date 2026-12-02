@@ -120,11 +120,12 @@ const (
 	idSkinBase = 20
 	idSizeBase = 40
 
-	trayMsg    = wmApp + 1
-	timerID    = 1
-	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValue   = "LumioPerch"
-	repoURL    = "https://github.com/lumiocraft/perch"
+	trayMsg     = wmApp + 1
+	timerID     = 1
+	runKeyPath  = `Software\Microsoft\Windows\CurrentVersion\Run`
+	runValue    = "Perch"
+	oldRunValue = "LumioPerch" // removed on first run after 1.3.0
+	repoURL     = "https://github.com/lumiocraft/perch"
 
 	baseCanvas = 200.0
 	baseSize   = 100.0
@@ -199,7 +200,7 @@ type Options struct {
 	Skin  string
 }
 
-// Config lives in %AppData%\Lumio\Perch\config.json.
+// Config lives in %AppData%\Perch\config.json.
 type Config struct {
 	Skin  string  `json:"skin,omitempty"`
 	Scale float64 `json:"scale,omitempty"`
@@ -238,10 +239,37 @@ func cfgPath() string {
 	if err != nil {
 		dir = os.TempDir()
 	}
+	return filepath.Join(dir, "Perch", "config.json")
+}
+
+// oldCfgPath is where 1.2.1 and earlier kept the settings.
+func oldCfgPath() string {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		dir = os.TempDir()
+	}
 	return filepath.Join(dir, "Lumio", "Perch", "config.json")
 }
 
+// migrateOld carries settings and the Start-with-Windows entry over from the
+// old name once. The old settings file is left in place.
+func migrateOld() {
+	MigrateFile(oldCfgPath(), cfgPath())
+	k, err := registry.OpenKey(registry.CURRENT_USER, runKeyPath, registry.QUERY_VALUE|registry.SET_VALUE)
+	if err != nil {
+		return
+	}
+	defer k.Close()
+	if _, _, err := k.GetStringValue(oldRunValue); err == nil {
+		if exe, err := os.Executable(); err == nil {
+			_ = k.SetStringValue(runValue, `"`+exe+`"`)
+		}
+		_ = k.DeleteValue(oldRunValue)
+	}
+}
+
 func (a *app) loadConfig() {
+	migrateOld()
 	a.cfg = Config{Scale: 1.0, Skin: bird.Skins[0].Key, Inset: 90}
 	if b, err := os.ReadFile(cfgPath()); err == nil {
 		_ = json.Unmarshal(b, &a.cfg)
@@ -281,7 +309,7 @@ func Run(version string, opts Options) error {
 	defer runtime.UnlockOSThread()
 
 	pSetProcessDPIAware.Call()
-	name := u16(`Local\LumioPerchSingleton`)
+	name := u16(`Local\PerchSingleton`)
 	h, _, err := pCreateMutex.Call(0, 0, uintptr(unsafe.Pointer(name)))
 	if h == 0 {
 		return fmt.Errorf("mutex: %w", err)
@@ -353,7 +381,7 @@ func (a *app) init() error {
 
 	inst, _, _ := pGetModuleHandle.Call(0)
 	cur, _, _ := pLoadCursor.Call(0, 32649)
-	cls := u16("LumioPerchWindow")
+	cls := u16("PerchWindow")
 	wc := wndClassEx{
 		Size:      uint32(unsafe.Sizeof(wndClassEx{})),
 		WndProc:   syscall.NewCallback(wndProc),
@@ -366,7 +394,7 @@ func (a *app) init() error {
 	}
 	hwnd, _, e := pCreateWindowEx.Call(
 		wsExLayered|wsExTopmost|wsExToolWindow|wsExNoActivate,
-		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Lumio Perch"))), wsPopup,
+		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Perch"))), wsPopup,
 		0, 0, uintptr(a.w), uintptr(a.h), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %w", e)
@@ -622,7 +650,7 @@ func (a *app) showMenu() {
 	add := func(m uintptr, flags uintptr, id uintptr, text string) {
 		pAppendMenu.Call(m, flags, id, uintptr(unsafe.Pointer(u16(text))))
 	}
-	add(menu, mfString|mfGrayed, 0, "Lumio Perch "+a.version)
+	add(menu, mfString|mfGrayed, 0, "Perch "+a.version)
 	add(menu, mfSeparator, 0, "")
 	for i, s := range bird.Skins {
 		f := uintptr(mfString)
@@ -652,7 +680,7 @@ func (a *app) showMenu() {
 		f |= mfChecked
 	}
 	add(menu, f, idAutorun, "Start with Windows")
-	add(menu, mfString, idGitHub, "Lumio on GitHub")
+	add(menu, mfString, idGitHub, "Perch on GitHub")
 	add(menu, mfSeparator, 0, "")
 	add(menu, mfString, idQuit, "Quit")
 
@@ -712,7 +740,7 @@ func (a *app) setScale(scale float64) {
 func (a *app) trayData() notifyIconData {
 	nd := notifyIconData{Hwnd: a.hwnd, ID: 1, Flags: nifMessage | nifIcon | nifTip, CallbackMessage: trayMsg, Icon: a.icon}
 	nd.Size = uint32(unsafe.Sizeof(nd))
-	tip, _ := windows.UTF16FromString("Lumio Perch")
+	tip, _ := windows.UTF16FromString("Perch")
 	copy(nd.Tip[:], tip)
 	return nd
 }

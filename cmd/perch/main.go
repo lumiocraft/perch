@@ -1,4 +1,4 @@
-// Command lumio-perch puts a little bird on the title bar of whatever window
+// Command perch puts a little bird on the title bar of whatever window
 // you are using. Switch windows and it flies across to the new one; click it
 // and it chirps.
 package main
@@ -31,7 +31,7 @@ func main() {
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Println("lumio-perch", version)
+		fmt.Println("perch", version)
 		return
 	}
 	if *makeGIF {
@@ -51,7 +51,7 @@ func main() {
 		return
 	}
 	if err := runOverlay(version, options{Scale: *scale, Skin: *skinKey}); err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-perch:", err)
+		fmt.Fprintln(os.Stderr, "perch:", err)
 		os.Exit(1)
 	}
 }
