@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 (unreleased)
+## 1.3.0 - 2026-12-03
 
 Name cleanup. No behaviour change in perching, flying or chirping.
 
