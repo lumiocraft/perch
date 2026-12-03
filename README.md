@@ -108,7 +108,7 @@ The app, the ZIP, the settings folder and the Start with Windows entry lost the 
 
 The famous ones are Shimeji and its forks: a Java applet from 2009 that wants a JRE, drags whole sprite folders around, and gets slow when you pile up several characters. The newer ones (Shijima-Qt, VPet, the Steam ones) look nicer but are big frameworks, and people still report them eating frames while a game is running. Perch is the small version of the idea: one native exe, under 3 MB, no runtime, and it only reacts to the one thing it needs, which window is in front. It never covers your work because it stands on the title bar, not on the page.
 
-If you want a pet that follows your cursor instead, try [Lumio PawPal](https://github.com/lumiocraft/pawpal). For something squishier, there is [Lumio Squish](https://github.com/lumiocraft/squish).
+If you want a pet that follows your cursor instead, try [PawPal](https://github.com/lumiocraft/pawpal). For something squishier, there is [Squish](https://github.com/lumiocraft/squish).
 
 ## Build it yourself
 
